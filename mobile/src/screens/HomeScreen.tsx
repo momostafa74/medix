@@ -5,7 +5,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { areaFor, AREA_TITLE, navFor, NavItem } from '../auth/roles';
 import { Alert } from '../components/ui';
 import { colors, radius } from '../theme';
-import type { AppStackParams } from '../navigation/types';
+import { ROUTE_FOR_KEY, type AppStackParams } from '../navigation/types';
 
 type Props = NativeStackScreenProps<AppStackParams, 'Home'>;
 
@@ -40,7 +40,11 @@ export default function HomeScreen({ navigation }: Props) {
               <Pressable
                 key={i.key}
                 accessibilityRole="button"
-                onPress={() => navigation.navigate('Section', { key: i.key, label: i.label })}
+                onPress={() => {
+                  const route = ROUTE_FOR_KEY[i.key];
+                  if (route) navigation.navigate(route as never);
+                  else navigation.navigate('Section', { key: i.key, label: i.label });
+                }}
                 style={({ pressed }) => [styles.tile, pressed && styles.tilePressed]}>
                 <Text style={styles.tileText}>{i.label}</Text>
               </Pressable>

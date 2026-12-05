@@ -11,6 +11,13 @@ import ForgotPasswordScreen from '../screens/auth/ForgotPasswordScreen';
 import HomeScreen from '../screens/HomeScreen';
 import SectionScreen from '../screens/SectionScreen';
 import AccountScreen from '../screens/AccountScreen';
+import DoctorsScreen from '../screens/patient/DoctorsScreen';
+import SpecialtiesScreen from '../screens/patient/SpecialtiesScreen';
+import DoctorProfileScreen from '../screens/patient/DoctorProfileScreen';
+import AppointmentsScreen from '../screens/patient/AppointmentsScreen';
+import FavoritesScreen from '../screens/patient/FavoritesScreen';
+import PatientProfileScreen from '../screens/patient/PatientProfileScreen';
+import NotificationsScreen from '../screens/shared/NotificationsScreen';
 import type { AppStackParams, AuthStackParams } from './types';
 
 const AuthStack = createNativeStackNavigator<AuthStackParams>();
@@ -55,6 +62,13 @@ export default function RootNavigator() {
           />
           <AppStack.Screen name="Section" component={SectionScreen} options={({ route }) => ({ title: route.params.label })} />
           <AppStack.Screen name="Account" component={AccountScreen} options={{ title: 'حسابي' }} />
+          <AppStack.Screen name="Doctors" component={DoctorsScreen} options={({ route }) => ({ title: route.params?.specialtyName || 'ابحث عن طبيب' })} />
+          <AppStack.Screen name="Specialties" component={SpecialtiesScreen} options={{ title: 'التخصصات الطبية' }} />
+          <AppStack.Screen name="DoctorProfile" component={DoctorProfileScreen} options={({ route }) => ({ title: route.params.name || 'الطبيب' })} />
+          <AppStack.Screen name="Appointments" component={AppointmentsScreen} options={{ title: 'مواعيدي' }} />
+          <AppStack.Screen name="Favorites" component={FavoritesScreen} options={{ title: 'المفضلة' }} />
+          <AppStack.Screen name="Notifications" component={NotificationsScreen} options={{ title: 'الإشعارات' }} />
+          <AppStack.Screen name="PatientProfile" component={PatientProfileScreen} options={{ title: 'بياناتي الشخصية' }} />
         </AppStack.Navigator>
       ) : (
         <AuthStack.Navigator screenOptions={screenOptions}>

@@ -5,6 +5,9 @@ import { ROLE_LABEL } from '../auth/roles';
 import { Button, Card } from '../components/ui';
 import { colors } from '../theme';
 
+/** Isolate Latin text (phone, email) so the RTL layout doesn't move the "+" to the wrong end. */
+const ltr = (s: string) => `⁦${s}⁩`;
+
 export default function AccountScreen() {
   const { user, logout } = useAuth();
   const [busy, setBusy] = useState(false);
@@ -14,8 +17,8 @@ export default function AccountScreen() {
     <ScrollView style={styles.flex} contentContainerStyle={styles.container}>
       <Card style={styles.card}>
         <Text style={styles.name}>{user.fullName || 'بدون اسم'}</Text>
-        {!!user.phone && <Text style={styles.meta}>{user.phone}</Text>}
-        {!!user.email && <Text style={styles.meta}>{user.email}</Text>}
+        {!!user.phone && <Text style={styles.meta}>{ltr(user.phone)}</Text>}
+        {!!user.email && <Text style={styles.meta}>{ltr(user.email)}</Text>}
         <View style={styles.chips}>
           {user.roles.map((r) => (
             <View key={r} style={styles.chip}>

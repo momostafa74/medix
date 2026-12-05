@@ -59,7 +59,9 @@ export class AuthController implements OnModuleInit {
 
   private respond(res: Response, result: TokenPair & Record<string, unknown>) {
     this.setCookie(res, result);
-    const { refreshToken: _rt, refreshExpiresAt: _e, ...rest } = result;
+    const { refreshToken, refreshExpiresAt, ...rest } = result;
+    // Native apps have no cookie jar: they opt in via header and keep the refresh token in secure storage.
+    if (res.req?.headers['x-medix-client'] === 'mobile') return { ...rest, refreshToken, refreshExpiresAt };
     return rest;
   }
 
